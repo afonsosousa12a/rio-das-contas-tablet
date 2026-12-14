@@ -1,0 +1,5 @@
+RIO DAS CONTAS — ÁREA DO VENDEDOR (FRONTEND PÚBLICO)
+
+Este pacote contém somente a interface estática do tablet e arquivos necessários para PWA/offline. Não contém banco de dados, cadastro de clientes, senha, chave de sessão ou código administrativo.
+
+IMPORTANTE: nesta etapa, a interface pode ser publicada e instalada como aplicativo, e os cadastros/vendas ficam armazenados localmente no tablet. A sincronização com o computador ainda NÃO está habilitada nesta hospedagem. Ela será configurada depois com uma API HTTPS segura e CORS/autorização apropriados. Não use para operação real até concluir e testar essa etapa.
