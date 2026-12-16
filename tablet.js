@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id),dbName='rio_das_contas_tablet_v2',API_BASE=(window.RIO_API_BASE||'').replace(/\/$/,'');
+const $=id=>(id.startsWith('#')||id.startsWith('.')||id.startsWith('['))?document.querySelector(id):document.getElementById(id),dbName='rio_das_contas_tablet_v2',API_BASE=(window.RIO_API_BASE||'').replace(/\/$/,'');
 const apiUrl=path=>API_BASE+path;let db,server={clientes:[],vendedores:[],formas:[]};
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2);
 const money=n=>'R$ '+Number(n||0).toFixed(2).replace('.',',');
