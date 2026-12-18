@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#102c4c"><link rel="manifest" href="./manifest.webmanifest"><title>Vendedor · Rio das Contas</title><link rel="stylesheet" href="./tablet.css?v=3"></head>
-<body><header><strong><img src="./logo.png" alt="" style="height:28px;vertical-align:middle;margin-right:8px">RIO DAS CONTAS</strong><span id="conexao">Verificando conexão…</span></header>
+<html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#102c4c"><link rel="manifest" href="./manifest.webmanifest"><title>Vendedor · Rio das Contas</title><link rel="stylesheet" href="./tablet.css"></head>
+<body><header><strong>RIO DAS CONTAS</strong><span id="conexao">Verificando conexão…</span></header>
 <main>
 <section class="panel"><h1>Área do vendedor</h1><p>Cadastre clientes e registre vendas mesmo sem internet. Os dados ficam salvos neste tablet até a sincronização.</p>
 <div class="stats"><span>Clientes: <b id="nclientes">0</b></span><span>Vendas pendentes: <b id="nvendas">0</b></span><span>Clientes pendentes: <b id="npendentes">0</b></span></div>
-<button id="sync" class="primary">Sincronizar agora</button><p id="syncmsg" role="status"></p></section>
+<button id="importar-catalogo" class="secondary">Carregar catálogo do computador</button><input id="arquivo-catalogo" type="file" accept="application/json,.json" hidden><button id="exportar" class="primary">Exportar registros para o computador</button><p id="syncmsg" role="status">Os registros ficam guardados neste tablet até você exportar.</p></section>
 <nav><button class="tab active" data-page="venda">Nova venda</button><button class="tab" data-page="cliente">Novo cliente</button><button class="tab" data-page="lista">Pendências</button></nav>
 <section id="page-venda" class="panel page"><h2>Registrar venda</h2>
 <label>Cliente<select id="cliente" required><option value="">Selecione o cliente</option></select></label>
@@ -18,5 +18,5 @@
 <button id="salvar-venda" class="primary">Salvar venda neste tablet</button><p id="vendamsg" role="status"></p></section>
 <section id="page-cliente" class="panel page" hidden><h2>Cadastrar cliente</h2>
 <label>Nome / Razão social *<input id="c-nome" required></label><label>Nome fantasia<input id="c-fantasia"></label><label>CNPJ / CPF<input id="c-cnpj"></label><label>Inscrição estadual<input id="c-ie"></label><label>Telefone<input id="c-telefone"></label><label>Cidade<input id="c-cidade"></label><label>Endereço<input id="c-endereco"></label><label>Observações<textarea id="c-obs"></textarea></label><button id="salvar-cliente" class="primary">Salvar cliente</button><p id="clientemsg" role="status"></p></section>
-<section id="page-lista" class="panel page" hidden><h2>Registros aguardando sincronização</h2><div id="pendencias"></div></section>
-</main><script src="./config.js?v=3"></script><script src="./tablet.js?v=3"></script></body></html>
+<section id="page-lista" class="panel page" hidden><h2>Registros aguardando sincronização</h2><div id="pendencias"></div><button id="exportar-lista" class="primary">Exportar arquivo de transferência</button></section>
+</main><script src="./tablet.js"></script></body></html>

@@ -1,10 +1,1 @@
-{
-  "name": "Rio das Contas - Vendedor",
-  "short_name": "Rio das Contas",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f2f5f8",
-  "theme_color": "#102c4c",
-  "orientation": "portrait"
-}
+{"name":"Rio das Contas - Vendedor","short_name":"Rio das Contas","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#f2f5f8","theme_color":"#102c4c","orientation":"portrait"}
