@@ -1,5 +1,5 @@
-const CACHE='rio-das-contas-tablet-v4';
-const ASSETS=['./','./index.html','./tablet.css?v=3','./tablet.js?v=3','./manifest.webmanifest?v=3'];
+const CACHE='rio-das-contas-tablet-v5';
+const ASSETS=['./','./index.html','./tablet.css?v=4','./tablet.js?v=4','./manifest.webmanifest?v=4'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE&&(key.startsWith('rio-das-contas-tablet-')||key.startsWith('rio-contas-offline-transfer-'))).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

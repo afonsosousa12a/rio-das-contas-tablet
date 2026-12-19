@@ -1,9 +1,9 @@
-RIO DAS CONTAS — SITE DO TABLET
+RIO DAS CONTAS — SITE DO TABLET (CORREÇÃO PARA TÚNEL HTTPS)
 
-Publique TODOS os arquivos deste pacote na raiz do repositório GitHub Pages, substituindo os de mesmo nome.
-O site continua offline para cadastros. A sincronização automática usa HTTPS do GitHub Pages e Local Network Access do Chrome para acessar o Flask HTTP na rede local.
-No computador, abra o sistema, entre com a senha administrativa e acesse /tablet/chave para copiar a chave. No tablet, em Configurar computador, informe http://IP-DO-PC:5000 e a chave. O computador precisa estar ligado, com o Flask aberto, e ambos os dispositivos no mesmo Wi-Fi.
-A primeira tentativa de sincronização deve ser tocada diretamente pelo botão; aceite a permissão de acesso à rede local do Chrome.
-Mantenha a exportação JSON como alternativa. Não limpe os dados do navegador no tablet.
+Publique TODOS os arquivos deste pacote na raiz do repositório GitHub Pages, substituindo os de mesmo nome. Esta atualização remove a indicação de destino de rede local do fetch, pois agora a conexão usa o endereço HTTPS público do Cloudflare Tunnel.
 
-IMPORTANTE: antes de substituir o programa no PC, faça backup da pasta atual e do arquivo fabrica.db.
+No tablet, em Configurar computador, informe o endereço HTTPS trycloudflare gerado pelo cloudflared e mantenha a chave já salva. No computador, mantenha o Flask e o cloudflared abertos durante a sincronização.
+
+IMPORTANTE: não limpe os dados do site, não apague armazenamento, não desinstale o Chrome e não substitua o banco fabrica.db. A atualização dos arquivos do site não apaga os registros locais do tablet (IndexedDB).
+
+O endereço Quick Tunnel pode mudar quando o cloudflared for encerrado e iniciado novamente. Se mudar, atualize o endereço nas configurações do tablet.
