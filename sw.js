@@ -1,5 +1,13 @@
-const CACHE='rio-contas-offline-transfer-v2';
-const ASSETS=['./','./index.html','./tablet.css?v=2','./tablet.js?v=2','./manifest.webmanifest?v=2'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rio-contas-offline-transfer-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(x=>{if(x.ok)caches.open(CACHE).then(c=>c.put(e.request,x.clone()));return x}).catch(()=>caches.match('./index.html'))))});
+const CACHE='rio-das-contas-tablet-v4';
+const ASSETS=['./','./index.html','./tablet.css?v=3','./tablet.js?v=3','./manifest.webmanifest?v=3'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE&&(key.startsWith('rio-das-contas-tablet-')||key.startsWith('rio-contas-offline-transfer-'))).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+  if(event.request.method!=='GET') return;
+  const url=new URL(event.request.url);
+  if(url.origin!==self.location.origin) return;
+  event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{
+    if(response.ok) caches.open(CACHE).then(cache=>cache.put(event.request,response.clone()));
+    return response;
+  }).catch(()=>caches.match('./index.html'))));
+});
